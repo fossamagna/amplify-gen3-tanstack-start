@@ -29,7 +29,3 @@ npm run check:ssr -- <URL>       # SSR とアセット配信を確認
 ```
 
 不要になったら `aws amplifygen3 app delete --app amplify-gen3-tanstack-start --yes` で削除してください。
-
-## License
-
-MIT
