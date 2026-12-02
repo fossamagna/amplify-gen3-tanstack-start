@@ -28,6 +28,8 @@ console.log(`lambda: ${read('lambda')}`);
 const asset = html.match(/(?:src|href)="(\/assets\/[^"]+\.js)"/)?.[1];
 if (!asset) fail('no /assets/*.js reference in HTML');
 const assetRes = await fetch(new URL(asset, baseUrl));
+// 本文を読み切らないと接続が残り、プロセスが終了しない
+await assetRes.arrayBuffer();
 console.log(`GET ${asset} -> ${assetRes.status}`);
 if (!assetRes.ok) fail(`asset status ${assetRes.status}`);
 
