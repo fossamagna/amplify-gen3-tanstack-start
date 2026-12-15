@@ -18,7 +18,7 @@
 
 ## 使い方
 
-前提: Node.js 22.12 以上、`aws amplifygen3` を含む最新の AWS CLI v2、認証済みの AWS 認証情報。
+前提: Node.js 24 以上、`aws amplifygen3` を含む最新の AWS CLI v2、認証済みの AWS 認証情報。
 
 ```sh
 npm ci
