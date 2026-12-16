@@ -10,7 +10,10 @@
     "dev": "vite dev",
     "build": "vite build",
     "start": "node .output/server/index.mjs",
-    "check:ssr": "node scripts/check-ssr.mjs"
+    "check:ssr": "node scripts/check-ssr.mjs",
+    "build:amplify": "node scripts/build-amplify.mjs",
+    "test": "node --test scripts/",
+    "emulate": "node node_modules/@aws-amplifygen3/deployment-manifest/dist/cjs/emulator/hosting-emulator.js --output-dir .amplify --port 8085"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.170.46",
@@ -19,6 +22,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@aws-amplifygen3/adapter-nodejs": "^1.0.0",
+    "@aws-amplifygen3/deployment-manifest": "^1.0.0",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
