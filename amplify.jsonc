@@ -6,8 +6,8 @@
   },
   "deploy": {
     "install": "npm ci",
-    "build": "npm run build && npx @aws-amplifygen3/adapter-nodejs build .output --entrypoint server/index.mjs --no-trace",
-    "output_directory": ".output/.amplify"
+    "build": "npm run build && npm run build:amplify",
+    "output_directory": ".amplify"
   }
   // Backend config (disabled for this --type; enable with `aws amplifygen3 local init --type fullstack`):
   // "backend": {}
