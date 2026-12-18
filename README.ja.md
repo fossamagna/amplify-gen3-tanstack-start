@@ -23,7 +23,7 @@
 - `--variant split`: `/assets/` は static、それ以外はすべて compute に送る
 - `--variant nitro`: `/assets/` も含めてすべて compute に送る（以前の、すべて Nitro が返す構成）
 
-`server/plugins/request-log.ts` は、サーバーに届いたリクエストを `[request] METHOD path` と出力する Nitro のランタイムプラグインです。Amplify では runtime ログ（`aws amplifygen3 logs get`）に出るので、キャッシュが Miss（`x-amplify-cache: Miss`）なのにログに出ないパスは、Lambda を通らずに static が返したことが分かります。
+`server/plugins/request-log.ts` は、サーバーに届いたリクエストを `[request] METHOD path?query` と出力する Nitro のランタイムプラグインです。Amplify では runtime ログ（`aws amplifygen3 logs get`）に出るので、キャッシュが Miss（`x-amplify-cache: Miss`）なのにログに出ないパスは、Lambda を通らずに static が返したことが分かります。
 
 ```jsonc
 "deploy": {

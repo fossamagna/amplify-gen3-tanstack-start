@@ -23,7 +23,7 @@ Two more layouts are available for comparison (`npm run build:amplify -- --varia
 - `--variant split`: `/assets/` to static, every other path straight to compute.
 - `--variant nitro`: every path to compute, `/assets/` included. This is the earlier all-Nitro setup.
 
-`server/plugins/request-log.ts` is a Nitro runtime plugin that logs `[request] METHOD path` for every request that reaches the server. On Amplify these lines appear in the runtime log (`aws amplifygen3 logs get`), so a path that gets a cache miss (`x-amplify-cache: Miss`) and still does not show up in the log was answered by the static origin without running the compute.
+`server/plugins/request-log.ts` is a Nitro runtime plugin that logs `[request] METHOD path?query` for every request that reaches the server. On Amplify these lines appear in the runtime log (`aws amplifygen3 logs get`), so a path that gets a cache miss (`x-amplify-cache: Miss`) and still does not show up in the log was answered by the static origin without running the compute.
 
 ```jsonc
 "deploy": {
