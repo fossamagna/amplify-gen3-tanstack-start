@@ -10,6 +10,8 @@
 // variant "split": every path outside /assets/ goes straight to compute.
 // variant "nitro": every path, /assets/ included, goes to compute. This is
 //   the earlier all-Nitro setup, kept for comparison.
+// variant "headers": "fallback" with response headers on the catch-all, the
+//   route shape the Nuxt adapter emits for a `/**` headers route rule.
 const IMMUTABLE = 'public, max-age=31536000, immutable';
 
 export function buildManifest({ compute, computeName, variant }) {
@@ -22,11 +24,19 @@ export function buildManifest({ compute, computeName, variant }) {
     case 'fallback':
       catchAll = { source: '^/.*$', target: { kind: 'static' }, fallback: toCompute };
       break;
+    case 'headers':
+      catchAll = {
+        source: '^/.*$',
+        target: { kind: 'static' },
+        headers: { 'x-static-edge': 'catch-all' },
+        fallback: toCompute,
+      };
+      break;
     case 'split':
       catchAll = { source: '^/.*$', target: toCompute };
       break;
     default:
-      throw new Error(`unknown variant: ${variant} (expected "fallback", "split" or "nitro")`);
+      throw new Error(`unknown variant: ${variant} (expected "fallback", "headers", "split" or "nitro")`);
   }
   return manifest([assets, catchAll]);
 }

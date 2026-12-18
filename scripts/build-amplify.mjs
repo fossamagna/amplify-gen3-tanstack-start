@@ -12,8 +12,8 @@ import { buildManifest } from './manifest.mjs';
 
 const { values } = parseArgs({ options: { variant: { type: 'string', default: 'fallback' } } });
 
-if (!['fallback', 'split', 'nitro'].includes(values.variant)) {
-  console.error(`Unknown --variant "${values.variant}". Use fallback, split or nitro.`);
+if (!['fallback', 'headers', 'split', 'nitro'].includes(values.variant)) {
+  console.error(`Unknown --variant "${values.variant}". Use fallback, headers, split or nitro.`);
   process.exit(1);
 }
 

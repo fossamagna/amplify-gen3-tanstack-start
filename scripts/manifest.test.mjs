@@ -42,6 +42,20 @@ test('nitro: every path to compute (the previous all-Nitro setup, for comparison
   validateHostingManifest(manifest);
 });
 
+test('headers: fallback catch-all with response headers (the shape Nuxt emits for a /** headers rule)', () => {
+  const manifest = buildManifest({ compute, computeName: 'default', variant: 'headers' });
+  assert.deepEqual(manifest.routes, [
+    { source: '^/assets/.*$', target: { kind: 'static', cacheControl: IMMUTABLE } },
+    {
+      source: '^/.*$',
+      target: { kind: 'static' },
+      headers: { 'x-static-edge': 'catch-all' },
+      fallback: { kind: 'compute', computeName: 'default' },
+    },
+  ]);
+  validateHostingManifest(manifest);
+});
+
 test('unknown variant throws', () => {
   assert.throws(() => buildManifest({ compute, computeName: 'default', variant: 'nope' }));
 });
