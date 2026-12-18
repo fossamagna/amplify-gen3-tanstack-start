@@ -18,10 +18,11 @@
 
 `/assets/` ルートに `cacheControl` を指定しないと、Amplify の static は `Cache-Control: no-cache` で返します。
 
-比較用に、ほかに 2 つの構成も出力できます（`npm run build:amplify -- --variant <名前>`）。
+比較用に、ほかに 3 つの構成も出力できます（`npm run build:amplify -- --variant <名前>`）。
 
 - `--variant split`: `/assets/` は static、それ以外はすべて compute に送る
 - `--variant nitro`: `/assets/` も含めてすべて compute に送る（以前の、すべて Nitro が返す構成）
+- `--variant headers`: 既定の構成の全パス用ルートに `x-static-edge` レスポンスヘッダーを付ける（Nuxt アダプタが `/**` の headers ルールから出力するのと同じ形）
 
 `server/plugins/request-log.ts` は、サーバーに届いたリクエストを `[request] METHOD path?query` と出力する Nitro のランタイムプラグインです。Amplify では runtime ログ（`aws amplifygen3 logs get`）に出るので、キャッシュが Miss（`x-amplify-cache: Miss`）なのにログに出ないパスは、Lambda を通らずに static が返したことが分かります。
 

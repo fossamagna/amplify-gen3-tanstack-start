@@ -18,10 +18,11 @@ A minimal sample that deploys a [TanStack Start](https://tanstack.com/start) SSR
 
 Without the `cacheControl` on the `/assets/` route, Amplify's static origin answers with `Cache-Control: no-cache`.
 
-Two more layouts are available for comparison (`npm run build:amplify -- --variant <name>`):
+Three more layouts are available for comparison (`npm run build:amplify -- --variant <name>`):
 
 - `--variant split`: `/assets/` to static, every other path straight to compute.
 - `--variant nitro`: every path to compute, `/assets/` included. This is the earlier all-Nitro setup.
+- `--variant headers`: the default layout with an `x-static-edge` response header on the catch-all route. This is the route shape the Nuxt adapter emits for a `/**` headers route rule.
 
 `server/plugins/request-log.ts` is a Nitro runtime plugin that logs `[request] METHOD path?query` for every request that reaches the server. On Amplify these lines appear in the runtime log (`aws amplifygen3 logs get`), so a path that gets a cache miss (`x-amplify-cache: Miss`) and still does not show up in the log was answered by the static origin without running the compute.
 
