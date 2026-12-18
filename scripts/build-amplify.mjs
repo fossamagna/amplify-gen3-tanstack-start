@@ -12,6 +12,11 @@ import { buildManifest } from './manifest.mjs';
 
 const { values } = parseArgs({ options: { variant: { type: 'string', default: 'fallback' } } });
 
+if (!['fallback', 'split', 'nitro'].includes(values.variant)) {
+  console.error(`Unknown --variant "${values.variant}". Use fallback, split or nitro.`);
+  process.exit(1);
+}
+
 const root = process.cwd();
 const nitroOutput = path.join(root, '.output');
 const outputDir = path.join(root, '.amplify');
