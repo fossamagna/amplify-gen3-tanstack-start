@@ -18,7 +18,12 @@ A minimal sample that deploys a [TanStack Start](https://tanstack.com/start) SSR
 
 Without the `cacheControl` on the `/assets/` route, Amplify's static origin answers with `Cache-Control: no-cache`.
 
-`node scripts/build-amplify.mjs --variant split` writes a second layout for comparison: `/assets/` to static and every other path straight to compute.
+Two more layouts are available for comparison:
+
+- `--variant split`: `/assets/` to static, every other path straight to compute.
+- `--variant nitro`: every path to compute, `/assets/` included. This is the earlier all-Nitro setup.
+
+`server/plugins/request-log.ts` is a Nitro runtime plugin that logs `[request] METHOD path` for every request that reaches the server. On Amplify these lines appear in the runtime log (`aws amplifygen3 logs get`), so a path missing from the log was answered by the static origin without running the compute.
 
 ```jsonc
 "deploy": {
