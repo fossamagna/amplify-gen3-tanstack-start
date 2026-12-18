@@ -34,6 +34,14 @@ test('split: /assets/ to static, everything else to compute', () => {
   validateHostingManifest(manifest);
 });
 
+test('nitro: every path to compute (the previous all-Nitro setup, for comparison)', () => {
+  const manifest = buildManifest({ compute, computeName: 'default', variant: 'nitro' });
+  assert.deepEqual(manifest.routes, [
+    { source: '^/.*$', target: { kind: 'compute', computeName: 'default' } },
+  ]);
+  validateHostingManifest(manifest);
+});
+
 test('unknown variant throws', () => {
   assert.throws(() => buildManifest({ compute, computeName: 'default', variant: 'nope' }));
 });

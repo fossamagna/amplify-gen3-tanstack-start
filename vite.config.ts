@@ -8,7 +8,7 @@ export default defineConfig(({ command }) => ({
     tanstackStart(),
     // 本番ビルド時のみ Nitro で Node.js サーバー（.output/server/index.mjs）を生成する。
     // dev では TanStack Start 自身の SSR を使う。
-    ...(command === 'build' ? [nitro({ preset: 'node-server' })] : []),
+    ...(command === 'build' ? [nitro({ preset: 'node-server', plugins: ['./server/plugins/request-log.ts'] })] : []),
     viteReact(),
   ],
 }));
